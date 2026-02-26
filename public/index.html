@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog → Social Generator — Futuristic UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden>
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#6a8dff"/><stop offset="1" stop-color="#66f"/></linearGradient></defs>
+          <rect width="24" height="24" rx="6" fill="url(#g1)"/>
+        </svg>
+        <div class="title">
+          <strong>Blog → Social</strong>
+          <small>AI Post Generator (X · LinkedIn · Instagram)</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="sampleBtn" class="btn ghost">Load Sample</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <form id="generatorForm" class="panel form-panel" autocomplete="off">
+        <label class="label">Blog Summary <span class="muted">*required</span></label>
+        <textarea id="blog" placeholder="Paste a short summary of your blog..."></textarea>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label">Target Audience</label>
+            <input id="audience" placeholder="e.g., SaaS founders, marketers" />
+          </div>
+          <div class="field">
+            <label class="label">Tone</label>
+            <input id="tone" placeholder="friendly, professional, witty" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">URL (optional)</label>
+          <input id="url" placeholder="https://your-site.com/post" />
+        </div>
+
+        <div class="row small">
+          <label class="checkbox">
+            <input type="checkbox" id="multi_post" />
+            <span>Allow multi-post (X thread)</span>
+          </label>
+
+          <div class="right">
+            <button id="generate" class="btn primary">Generate</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="panel results-panel hidden" id="resultsPanel" aria-live="polite" aria-atomic="true">
+        <div class="tabs">
+          <button class="tab active" data-tab="x">X (Twitter)</button>
+          <button class="tab" data-tab="linkedin">LinkedIn</button>
+          <button class="tab" data-tab="instagram">Instagram</button>
+        </div>
+
+        <div class="panels">
+          <section id="panel-x" class="outpanel active">
+            <div class="toolbar">
+              <div class="meta">Character limit: <span id="x-len">—</span></div>
+              <div class="tools">
+                <button data-action="copy" data-target="x-content" class="btn ghost small">Copy</button>
+                <button data-action="download" data-target="x-content" class="btn ghost small">Download</button>
+              </div>
+            </div>
+
+            <div id="x-content" class="content-area"></div>
+          </section>
+
+          <section id="panel-linkedin" class="outpanel">
+            <div class="toolbar">
+              <div class="meta">Professional format</div>
+              <div class="tools">
+                <button data-action="copy" data-target="linkedin-content" class="btn ghost small">Copy</button>
+                <button data-action="download" data-target="linkedin-content" class="btn ghost small">Download</button>
+              </div>
+            </div>
+
+            <div id="linkedin-content" class="content-area"></div>
+          </section>
+
+          <section id="panel-instagram" class="outpanel">
+            <div class="toolbar">
+              <div class="meta">Instagram style</div>
+              <div class="tools">
+                <button data-action="copy" data-target="instagram-content" class="btn ghost small">Copy</button>
+                <button data-action="download" data-target="instagram-content" class="btn ghost small">Download</button>
+              </div>
+            </div>
+
+            <div id="instagram-content" class="content-area"></div>
+          </section>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <small>Built with Node.js • OpenAI • Futuristic UI</small>
+      <div class="status" id="statusBar">Ready</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
